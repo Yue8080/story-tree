@@ -1,35 +1,45 @@
-const BASE = '/api'
-
-async function request(url, options = {}) {
-  const res = await fetch(`${BASE}${url}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options
-  })
-  const data = await res.json()
-  if (!res.ok) throw new Error(data.error || '请求失败')
-  return data
-}
+const API_BASE = `${window.location.origin}/api`
 
 export const api = {
   // User
-  createUser: (nickname) => request('/users', { method: 'POST', body: JSON.stringify({ nickname }) }),
+  getUserOrCreate: (nickname) =>
+    fetch(`${API_BASE}/users`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nickname })
+    }).then(r => r.json()),
 
   // Stories
-  listStories: () => request('/stories'),
-  createStory: (title, authorId, content) =>
-    request('/stories', { method: 'POST', body: JSON.stringify({ title, authorId, content }) }),
-  getStory: (id) => request(`/stories/${id}`),
-  deleteStory: (id) => request(`/stories/${id}`, { method: 'DELETE' }),
+  listStories: () => fetch(`${API_BASE}/stories`).then(r => r.json()),
+  getStory: (id) => fetch(`${API_BASE}/stories/${id}`).then(r => r.json()),
+  createStory: (data) =>
+    fetch(`${API_BASE}/stories`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(r => r.json()),
 
   // Nodes
-  addNode: (storyId, parentId, authorId, content) =>
-    request(`/stories/${storyId}/nodes`, { method: 'POST', body: JSON.stringify({ parentId, authorId, content }) }),
+  getNodes: (storyId) => fetch(`${API_BASE}/stories/${storyId}/nodes`).then(r => r.json()),
+  getNode: (nodeId) => fetch(`${API_BASE}/nodes/${nodeId}`).then(r => r.json()),
+  addNode: (storyId, data) =>
+    fetch(`${API_BASE}/stories/${storyId}/nodes`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(r => r.json()),
 
   // Ratings
   rateNode: (nodeId, userId, score) =>
-    request(`/nodes/${nodeId}/rate`, { method: 'POST', body: JSON.stringify({ userId, score }) }),
-  getNodeRating: (nodeId, userId) => request(`/nodes/${nodeId}/rating?userId=${userId}`),
+    fetch(`${API_BASE}/nodes/${nodeId}/rating`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId, score })
+    }).then(r => r.json()),
 
-  // Best Path
-  getBestPath: (storyId) => request(`/stories/${storyId}/best-path`),
+  getNodeRating: (nodeId, userId) =>
+    fetch(`${API_BASE}/nodes/${nodeId}/rating?userId=${userId}`).then(r => r.json()),
+
+  // Best path
+  getBestPath: (storyId) => fetch(`${API_BASE}/stories/${storyId}/best-path`).then(r => r.json()),
 }
