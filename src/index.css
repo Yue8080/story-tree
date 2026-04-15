@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-paper text-ink;
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+}
+
+.tree-line {
+  @apply border-l-2 border-branch/30 ml-3 pl-3;
+}
+
+.node-btn:hover {
+  @apply bg-branch/5;
+}
+
+.node-btn.active {
+  @apply bg-branch/10 border-l-2 border-branch;
+}
+
+.star-btn {
+  @apply transition-all duration-150;
+}
+.star-btn:hover {
+  @apply scale-125;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-branch/20 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-branch/40;
+}
